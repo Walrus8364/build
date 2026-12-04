@@ -302,7 +302,7 @@ jobs:
         id: build
         uses: docker/build-push-action@v6
         with:
-          context: ${{ matrix.image == 'control' && './src' || './src/apps/sandbox-control-service' }}
+          context: ${{ (matrix.image == 'control' || matrix.image == 'proxy') && './src' || './src/apps/sandbox-control-service' }}
           file: ./src/apps/sandbox-control-service/${{ matrix.image }}/Dockerfile
           platforms: linux/amd64
           tags: ${{ secrets.GITEA_HOST }}/${{ secrets.GITEA_USERNAME }}/yatai-sandbox-${{ matrix.image }}:${{ needs.prepare.outputs.tag }}
